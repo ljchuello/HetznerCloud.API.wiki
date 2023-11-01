@@ -5,6 +5,8 @@ Currency for all amounts is €. All prices exclude VAT.
 ## Get all Server Types
 Gets all Server type objects.
 ```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("apiKey");
+
 // Get All
 List<ServerType> listServerTypes = await hetznerCloudClient.ServerType.Get();
 ```
@@ -12,6 +14,8 @@ List<ServerType> listServerTypes = await hetznerCloudClient.ServerType.Get();
 ## Get a Server Type
 Gets a specific Server type object.
 ```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("apiKey");
+
 // Set ID
 long serverTypeId = 15,
 
@@ -19,7 +23,7 @@ long serverTypeId = 15,
 ServerType serverType = await hetznerCloudClient.ServerType.Get(serverTypeId);
 ```
 
-### This is how a JSON format is displayed
+### JSON
 ```json
 {
     "server_type": {
