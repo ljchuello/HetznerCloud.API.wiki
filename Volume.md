@@ -1,0 +1,29 @@
+A Volume is a highly-available, scalable, and SSD-based block storage for Servers.
+
+Pricing for Volumes depends on the Volume size and Location, not the actual used storage.
+
+Please see [Hetzner Docs](https://docs.hetzner.com/cloud/#Volumes) for more details about Volumes.
+
+## Get all Volumes
+
+Gets all existing Volumes that you have available.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
+// Get All
+List<Volume> listVolume = await hetznerCloudClient.Volume.Get();
+```
+
+## Get a Volume
+
+Gets a specific Volume object.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
+long volumeId = 100051904;
+
+// Get
+Volume volume = await hetznerCloudClient.Volume.Get(volumeId);
+```
