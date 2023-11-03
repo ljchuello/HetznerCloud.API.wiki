@@ -1,0 +1,49 @@
+## Attach Volume to a Server
+
+Attaches a Volume to a Server. Works only if the Server is in the same Location as the Volume.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+                
+long volumeId = 100051962;
+long serverId = 38911232;
+
+Action action = await hetznerCloudClient.VolumeAction.Attach(volumeId, serverId);
+```
+
+## Detach Volume
+
+Detaches a Volume from the Server it’s attached to. You may attach it to a Server again at a later time.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+                
+long volumeId = 100051962;
+
+Action action = await hetznerCloudClient.VolumeAction.Detach(volumeId);
+```
+
+## Get all Actions for a Volume
+
+Returns all Action objects for a Volume.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
+long volumeId = 100051962;
+
+List<Action> list = await hetznerCloudClient.VolumeAction.GetAllActions(volumeId);
+```
+
+## Get an Action for a Volume
+
+Returns a specific Action for a Volume.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+             
+long volumeId = 100051962;
+long actionId = 1236866267;
+
+Action action = await hetznerCloudClient.VolumeAction.GetAction(volumeId, actionId);
+```
