@@ -27,3 +27,20 @@ long volumeId = 100051904;
 // Get
 Volume volume = await hetznerCloudClient.Volume.Get(volumeId);
 ```
+
+## Update a Volume
+
+Updates the Volume properties.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
+// Get
+Volume volume = await hetznerCloudClient.Volume.Get(100051904);
+
+// Change name
+volume.Name = "new-name";
+
+// Set
+volume = await hetznerCloudClient.Volume.Update(volume);
+```
