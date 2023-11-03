@@ -36,6 +36,19 @@ long size = 101; // Volume size in GB
 Action action = await hetznerCloudClient.VolumeAction.Resize(volumeId, size);
 ```
 
+## Change Volume Protection
+
+Changes the protection configuration of a Volume.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+                
+long volumeId = 100051962;
+bool protection = true; // True => Enable protection | False => Disable protection
+
+Action action = await hetznerCloudClient.VolumeAction.ChangeProtection(volumeId, protection);
+```
+
 ## Get all Actions for a Volume
 
 Returns all Action objects for a Volume.
