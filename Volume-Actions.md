@@ -23,6 +23,19 @@ long volumeId = 100051962;
 Action action = await hetznerCloudClient.VolumeAction.Detach(volumeId);
 ```
 
+## Resize Volume
+
+Changes the size of a Volume. Note that downsizing a Volume is not possible.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+                
+long volumeId = 100051962;
+long size = 101; // Volume size in GB
+
+Action action = await hetznerCloudClient.VolumeAction.Resize(volumeId, size);
+```
+
 ## Get all Actions for a Volume
 
 Returns all Action objects for a Volume.
