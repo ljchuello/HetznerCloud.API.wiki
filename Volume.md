@@ -44,3 +44,20 @@ volume.Name = "new-name";
 // Set
 volume = await hetznerCloudClient.Volume.Update(volume);
 ```
+
+## Delete a Volume
+
+Deletes a volume. All Volume data is irreversibly destroyed. The Volume must not be attached to a Server and it must not have delete protection enabled.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
+// Get
+Volume volume = await hetznerCloudClient.Volume.Get(100051904);
+
+// You can delete it by passing the Volume as a parameter
+await hetznerCloudClient.Volume.Delete(volume);
+
+// You can also delete it by passing the Volume ID as a parameter.
+await hetznerCloudClient.Volume.Delete(100051904);
+```
