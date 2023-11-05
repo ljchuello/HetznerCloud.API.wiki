@@ -27,114 +27,58 @@ Firewall firewall = await hetznerCloudClient.Firewall.Get(1012861);
 
 Creates a new Firewall.
 
+Once created, you can start managing the rules in the 'Firewall Actions' section.
+
 ```csharp
 HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("apiKey");
 
-// Set object
-Firewall firewall = new Firewall();
-
-// Set name
-firewall.Name = "Firewal Example";
-
-// NOTE: If an inbound rule is not specified, by default, everything can enter.
-
-// 80 tcp in | all ipv4 / all ipv6
-firewall.Rules.Add(new Rule
-{
-    Description = "80 in",
-    SourceIps = new List<string> { "0.0.0.0/0", "::/0"},
-    Direction = Direction.@in,
-    Port = "80",
-    Protocol = Protocol.tcp,
-});
-
-// 443 tcp in | all ipv4 / all ipv6
-firewall.Rules.Add(new Rule
-{
-    Description = "443 in",
-    SourceIps = new List<string> { "0.0.0.0/0", "::/0" },
-    Direction = Direction.@in,
-    Port = "443",
-    Protocol = Protocol.tcp,
-});
-
-// 22 tcp in | ipv4 => 200.44.32.12
-firewall.Rules.Add(new Rule
-{
-    Description = "22 in",
-    SourceIps = new List<string> { "200.44.32.12/32" },
-    Direction = Direction.@in,
-    Port = "22",
-    Protocol = Protocol.tcp,
-});
-
-// NOTE: If an outbound rule is not specified, by default, everything can exit.
-
-// 80 tcp out | all ipv4 / all ipv6
-firewall.Rules.Add(new Rule
-{
-    Description = "80 out",
-    DestinationIps = new List<string> { "0.0.0.0/0", "::/0" },
-    Direction = Direction.@out,
-    Port = "80",
-    Protocol = Protocol.tcp,
-});
-
-// 443 tcp out | all ipv4 / all ipv6
-firewall.Rules.Add(new Rule
-{
-    Description = "443 out",
-    DestinationIps = new List<string> { "0.0.0.0/0", "::/0" },
-    Direction = Direction.@out,
-    Port = "443",
-    Protocol = Protocol.tcp,
-});
-
-// 22 tcp out | all ipv4 / all ipv6
-firewall.Rules.Add(new Rule
-{
-    Description = "22 out",
-    DestinationIps = new List<string> { "0.0.0.0/0", "::/0" },
-    Direction = Direction.@out,
-    Port = "22",
-    Protocol = Protocol.tcp,
-});
-
-// NOTE: A recommendation would be to finely tune the inbound rules, allowing only what's necessary, and keeping the outbound rules empty.
-
 // Create
-firewall = await hetznerCloudClient.Firewall.Create(firewall);
+Firewall firewall = await hetznerCloudClient.Firewall.Create("firewall example");
+```
+
+## Update a Firewall
+
+Updates the Firewall.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("apiKey");
+
+// Get
+Firewall firewall = await hetznerCloudClient.Firewall.Get(1012861);
+
+// Change
+firewall.Name = "cyberpanel";
+
+// Update
+firewall = await hetznerCloudClient.Firewall.Update(firewall);
+```
+
+## Delete a Firewall
+
+Deletes a Firewall.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("apiKey");
+
+// Get
+Firewall firewall = await hetznerCloudClient.Firewall.Get(1012861);
+
+// You can delete it by passing the Firewall as a parameter
+await hetznerCloudClient.Firewall.Delete(firewall);
+
+// You can also delete it by passing the Firewall ID as a parameter.
+await hetznerCloudClient.Firewall.Delete(1012861);
 ```
 
 ### JSON
 ```json
 {
     "firewall": {
-        "id": 1012861,
-        "name": "Firewall-CyberPanel",
+        "id": 1112794,
+        "name": "firewall-example",
         "labels": {},
-        "created": "2023-08-13T01:27:53.836106+00:00",
+        "created": "2023-11-05T19:40:21.506374+00:00",
         "rules": [
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "22",
-                "source_ips": [
-                    "181.198.182.11/32"
-                ],
-                "destination_ips": [],
-                "description": "xD"
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "8090",
-                "source_ips": [
-                    "181.198.182.11/32"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
             {
                 "direction": "in",
                 "protocol": "tcp",
@@ -160,139 +104,7 @@ firewall = await hetznerCloudClient.Firewall.Create(firewall);
             {
                 "direction": "in",
                 "protocol": "tcp",
-                "port": "21",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "25",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "587",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "465",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "110",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "143",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "993",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "udp",
-                "port": "53",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "53",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "40110-40210",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "995",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "udp",
-                "port": "443",
-                "source_ips": [
-                    "0.0.0.0/0",
-                    "::/0"
-                ],
-                "destination_ips": [],
-                "description": null
-            },
-            {
-                "direction": "in",
-                "protocol": "tcp",
-                "port": "2053",
+                "port": "15-20",
                 "source_ips": [
                     "0.0.0.0/0",
                     "::/0"
@@ -308,16 +120,6 @@ firewall = await hetznerCloudClient.Firewall.Create(firewall);
                 "destination_ips": [
                     "0.0.0.0/0",
                     "::/0"
-                ],
-                "description": null
-            },
-            {
-                "direction": "out",
-                "protocol": "tcp",
-                "port": "50-100",
-                "source_ips": [],
-                "destination_ips": [
-                    "200.44.32.12/32"
                 ],
                 "description": null
             }
