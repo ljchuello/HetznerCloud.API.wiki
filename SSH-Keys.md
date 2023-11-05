@@ -71,3 +71,17 @@ await hetznerCloudClient.SshKey.Delete(sshKey);
 // You can also delete it by passing the ID as a parameter.
 await hetznerCloudClient.SshKey.Delete(16725981);
 ```
+
+### JSON
+```json
+{
+    "ssh_key": {
+        "id": 16371855,
+        "name": "MT5",
+        "fingerprint": "5b:3a:fe:c9:88:24:6a:c8:ed:ff:7b:38:07:03:40:4d",
+        "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCsRjE/G6WYoLQgxjP8h00fwEowwiJ4EgB9HHrnIy3Z5JthxrKJe5RQSSUa5Qsz8+OgJtDVAKn++twM9tcF63Kna8YpEgvZSAkEEcz14a0KuuWpe/Kh4qw2jJTyuk6pmdT9+gMMq6X9IyrfkwgyPsCJEjVxsDHAWU2Ym5LA+e7WRQtoq+JNVzAJ0cNIU5/gEnYVz8KGrsUkBDCFeoBenwl8ss+nwumNo9Lnf2TCOegBFGph0m+wrRzE8Y1NnRoanuSVV0zSwZXlrhdf0Jqz8CX+cDjN9r6p0HIH+dVCY1iBQvYsE28Cs13WfpY/wfSjuKtjYE2p6jmZtrdDduXC+Qn5",
+        "labels": {},
+        "created": "2023-10-24T01:58:43+00:00"
+    }
+}
+```
