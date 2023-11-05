@@ -61,3 +61,33 @@ await hetznerCloudClient.Volume.Delete(volume);
 // You can also delete it by passing the Volume ID as a parameter.
 await hetznerCloudClient.Volume.Delete(100051904);
 ```
+
+### JSON
+```json
+{
+    "volume": {
+        "created": "2023-11-05T14:36:19Z",
+        "format": "ext4",
+        "id": 100056342,
+        "labels": {},
+        "linux_device": "/dev/disk/by-id/scsi-0HC_Volume_100056342",
+        "location": {
+            "city": "Ashburn, VA",
+            "country": "US",
+            "description": "Ashburn, VA",
+            "id": 4,
+            "latitude": 39.045821,
+            "longitude": -77.487073,
+            "name": "ash",
+            "network_zone": "us-east"
+        },
+        "name": "volume-ash-1",
+        "protection": {
+            "delete": false
+        },
+        "server": 38976603,
+        "size": 101,
+        "status": "available"
+    }
+}
+```
