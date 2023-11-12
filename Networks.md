@@ -31,3 +31,13 @@ long networkId = 3545643;
 
 Network network = await hetznerCloudClient.Network.Get(networkId);
 ```
+
+## Create a Network
+
+Creates a network with the specified ip_range.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("apiKey");
+
+Network network = await hetznerCloudClient.Network.Create("network-name", "192.168.0.0/16");
+```
