@@ -25,6 +25,19 @@ string ipRange = "192.168.32.0/20";
 Action action = await hetznerCloudClient.NetworkAction.DeleteSubnetFromNetwork(networkId, ipRange);
 ```
 
+## Change NetworkProtection
+
+Changes the protection configuration of a Network.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+                
+long networkId = 2446116;
+bool protection = true; // True => Enable protection | False => Disable protection
+
+Action action = await hetznerCloudClient.NetworkAction.ChangeProtection(networkId, protection);
+```
+
 ## Get all Actions for a Network
 
 Returns all Action objects for a Network.
