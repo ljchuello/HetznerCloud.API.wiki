@@ -57,3 +57,75 @@ long serverTypeId = 22; // ID or name of the Image the Server is created from
 
 Server server = await hetznerCloudClient.Server.Create(eDataCenter, imageId, name, serverTypeId);
 ```
+
+## Create a Server (Complete)
+
+In addition to creating a server (simple), we can specify every detail of the server's resources. This includes indicating whether to enable IPv4, IPv6, passing a list of network IDs, SSH key IDs, specifying the volumes to mount, and even including it in a "placement group." We can also indicate the startup script with Cloud-Init scripts
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
+long locationId = 3; // ID or name of Location to create Server in (must not be used together with datacenter)
+long imageId = 45557056; // ID or name of the Image the Server is created from
+string name = "name-example"; // Name of the Server to create (must be unique per Project and a valid hostname as per RFC 1123)
+long serverTypeId = 22; // ID or name of the Image the Server is created from
+
+// Optional;
+List<long> privateNetoworksIds = new List<long> { 3562839 }; // List<long> containing the IDs of the private networks
+List<long> sshKeysIds = new List<long> { 13121954, 16371855 }; // List<long> containing the SSH keys that the resource will use
+List<long> volumesIds = new List<long> { 100090124 }; // List<long> containing the IDs of the volumes that will be attached to the server and mounted automatically
+long placementGroupId = 270736; // ID or Placement Group
+
+Server server = await hetznerCloudClient.Server.Create(
+    locationId,
+    imageId,
+    name,
+    serverTypeId,
+    ipv4: true,
+    ipv6: true,
+    privateNetoworksIds: privateNetoworksIds,
+    sshKeysIds: sshKeysIds,
+    volumesIds: volumesIds,
+    placementGroupId: placementGroupId,
+    userData: "#cloud-config" +
+                "\npackages:" +
+                "\n- cadaver" +
+                "\n- unzip" +
+                "\npackage_update: true" +
+                "\npackage_upgrade: true");
+```
+
+And just like in the simple creation, here you can also replace `LocationId` with `eDataCenter` to make the creation process simpler
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
+eDataCenter eDataCenter = eDataCenter.ash; // Enum for the data center where it will be created
+long imageId = 45557056; // ID or name of the Image the Server is created from
+string name = "name-example"; // Name of the Server to create (must be unique per Project and a valid hostname as per RFC 1123)
+long serverTypeId = 22; // ID or name of the Image the Server is created from
+
+// Optional;
+List<long> privateNetoworksIds = new List<long> { 3562839 }; // List<long> containing the IDs of the private networks
+List<long> sshKeysIds = new List<long> { 13121954, 16371855 }; // List<long> containing the SSH keys that the resource will use
+List<long> volumesIds = new List<long> { 100090124 }; // List<long> containing the IDs of the volumes that will be attached to the server and mounted automatically
+long placementGroupId = 270736; // ID or Placement Group
+
+Server server = await hetznerCloudClient.Server.Create(
+    eDataCenter,
+    imageId,
+    name,
+    serverTypeId,
+    ipv4: true,
+    ipv6: true,
+    privateNetoworksIds: privateNetoworksIds,
+    sshKeysIds: sshKeysIds,
+    volumesIds: volumesIds,
+    placementGroupId: placementGroupId,
+    userData: "#cloud-config" +
+                "\npackages:" +
+                "\n- cadaver" +
+                "\n- unzip" +
+                "\npackage_update: true" +
+                "\npackage_upgrade: true");
+```
