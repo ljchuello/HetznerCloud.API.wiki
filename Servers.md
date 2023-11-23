@@ -24,7 +24,7 @@ long serverId = 39447794;
 Server server = await hetznerCloudClient.Server.Get(serverId);
 ```
 
-## Create a Server
+## Create a Server (Simple)
 
 Creates a new Server. Returns preliminary information about the Server as well as an Action that covers progress of creation.
 
@@ -37,10 +37,23 @@ In this example, we'll specify the minimum to create a server.
 ```csharp
 HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("apiKey");
 
-string name = "name-example"; // Name of the Server to create (must be unique per Project and a valid hostname as per RFC 1123)
 long locationId = 4; // ID or name of Location to create Server in (must not be used together with datacenter)
 long imageId = 45557056; // ID or name of the Image the Server is created from
+string name = "name-example"; // Name of the Server to create (must be unique per Project and a valid hostname as per RFC 1123)
 long serverTypeId = 22; // ID or name of the Image the Server is created from
 
 Server server = await hetznerCloudClient.Server.Create(locationId, imageId, name, serverTypeId);
+```
+
+Additionally, the [eDataCenter](https://github.com/ljchuello/HetznerCloud.Api/wiki/Datacenter#edatacenter) enum has been created, aiming to standardize resource creation throughout the Hetzner environment. It can be used for server creation as follows
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
+eDataCenter eDataCenter = eDataCenter.ash; // Enum for the data center where it will be created
+long imageId = 45557056; // ID or name of the Image the Server is created from
+string name = "name-example"; // Name of the Server to create (must be unique per Project and a valid hostname as per RFC 1123)
+long serverTypeId = 22; // ID or name of the Image the Server is created from
+
+Server server = await hetznerCloudClient.Server.Create(eDataCenter, imageId, name, serverTypeId);
 ```
