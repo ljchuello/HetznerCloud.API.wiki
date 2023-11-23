@@ -21,6 +21,18 @@ long LocationId = 2;
 Location location = await hetznerCloudClient.Location.Get(LocationId);
 ```
 
+## eDataCenter
+
+The `eDataCenter` enum has also been created for the purpose of standardizing resource creation
+
+| Datacenter ID | Location ID | Name  | Ciudad        | Network Zone |
+|---------------|-------------|-------|---------------|--------------|
+| 4             | 1           | fsn1  | Falkenstein   | eu-central   |
+| 2             | 2           | nbg1  | Nuremberg     | eu-central   |
+| 3             | 3           | hel1  | Helsinki      | eu-central   |
+| 5             | 4           | ash   | Ashburn, VA   | us-east      |
+| 6             | 5           | hil   | Hillsboro, OR | us-west      |
+
 ### JSON
 ```json
 {
