@@ -129,3 +129,27 @@ Server server = await hetznerCloudClient.Server.Create(
                 "\npackage_update: true" +
                 "\npackage_upgrade: true");
 ```
+
+## Update a Server
+
+Updates a Server. You can update a Server’s name.
+
+```csharp
+// Get one server
+Server server = await hetznerCloudClient.Server.Get(39706661);
+
+// Change name
+server.Name = "new-name";
+
+// Update
+server = await hetznerCloudClient.Server.Update(server);
+```
+**Note:**
+
+Person asking: Can you only modify the name in the `api.hetzner.cloud/v1/servers/{id}` endpoint?
+
+Person answering: Yes!
+
+Person asking: 😐
+
+All other actions that affect or interact with the server can be found in Servers Actions.
