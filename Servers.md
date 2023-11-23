@@ -178,3 +178,230 @@ HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
 // Delete
 await hetznerCloudClient.Server.Delete(39707117);
 ```
+
+### JSON
+
+```json
+{
+    "server": {
+        "id": 39707330,
+        "name": "debian-2gb-ash-1",
+        "status": "running",
+        "created": "2023-11-23T02:17:38+00:00",
+        "public_net": {
+            "ipv4": {
+                "ip": "5.161.64.45",
+                "blocked": false,
+                "dns_ptr": "static.45.64.161.5.clients.your-server.de",
+                "id": 44310536
+            },
+            "ipv6": {
+                "ip": "2a01:4ff:f0:c883::/64",
+                "blocked": false,
+                "dns_ptr": [],
+                "id": 44310537
+            },
+            "floating_ips": [],
+            "firewalls": [
+                {
+                    "id": 1138264,
+                    "status": "applied"
+                }
+            ]
+        },
+        "private_net": [
+            {
+                "network": 3588651,
+                "ip": "10.0.0.2",
+                "alias_ips": [],
+                "mac_address": "86:00:00:68:b5:2e"
+            }
+        ],
+        "server_type": {
+            "id": 22,
+            "name": "cpx11",
+            "description": "CPX 11",
+            "cores": 2,
+            "memory": 2.0,
+            "disk": 40,
+            "deprecated": false,
+            "prices": [
+                {
+                    "location": "ash",
+                    "price_hourly": {
+                        "net": "0.0063000000",
+                        "gross": "0.0063000000000000"
+                    },
+                    "price_monthly": {
+                        "net": "3.8500000000",
+                        "gross": "3.8500000000000000"
+                    }
+                },
+                {
+                    "location": "hel1",
+                    "price_hourly": {
+                        "net": "0.0063000000",
+                        "gross": "0.0063000000000000"
+                    },
+                    "price_monthly": {
+                        "net": "3.8500000000",
+                        "gross": "3.8500000000000000"
+                    }
+                },
+                {
+                    "location": "nbg1",
+                    "price_hourly": {
+                        "net": "0.0063000000",
+                        "gross": "0.0063000000000000"
+                    },
+                    "price_monthly": {
+                        "net": "3.8500000000",
+                        "gross": "3.8500000000000000"
+                    }
+                },
+                {
+                    "location": "hil",
+                    "price_hourly": {
+                        "net": "0.0063000000",
+                        "gross": "0.0063000000000000"
+                    },
+                    "price_monthly": {
+                        "net": "3.8500000000",
+                        "gross": "3.8500000000000000"
+                    }
+                },
+                {
+                    "location": "fsn1",
+                    "price_hourly": {
+                        "net": "0.0063000000",
+                        "gross": "0.0063000000000000"
+                    },
+                    "price_monthly": {
+                        "net": "3.8500000000",
+                        "gross": "3.8500000000000000"
+                    }
+                }
+            ],
+            "storage_type": "local",
+            "cpu_type": "shared",
+            "architecture": "x86",
+            "included_traffic": 21990232555520,
+            "deprecation": null
+        },
+        "datacenter": {
+            "id": 5,
+            "name": "ash-dc1",
+            "description": "Ashburn virtual DC 1",
+            "location": {
+                "id": 4,
+                "name": "ash",
+                "description": "Ashburn, VA",
+                "country": "US",
+                "city": "Ashburn, VA",
+                "latitude": 39.045821,
+                "longitude": -77.487073,
+                "network_zone": "us-east"
+            },
+            "server_types": {
+                "supported": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    45,
+                    93,
+                    94,
+                    95,
+                    96,
+                    97,
+                    98,
+                    99,
+                    100,
+                    101
+                ],
+                "available": [
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    96,
+                    97,
+                    98,
+                    99,
+                    100,
+                    101
+                ],
+                "available_for_migration": [
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    96,
+                    97,
+                    98,
+                    99,
+                    100,
+                    101
+                ]
+            }
+        },
+        "image": {
+            "id": 45557056,
+            "type": "system",
+            "status": "available",
+            "name": "debian-11",
+            "description": "Debian 11",
+            "image_size": null,
+            "disk_size": 5,
+            "created": "2021-08-16T11:12:01+00:00",
+            "created_from": null,
+            "bound_to": null,
+            "os_flavor": "debian",
+            "os_version": "11",
+            "rapid_deploy": true,
+            "protection": {
+                "delete": false
+            },
+            "deprecated": null,
+            "labels": {},
+            "deleted": null,
+            "architecture": "x86"
+        },
+        "iso": null,
+        "rescue_enabled": false,
+        "locked": false,
+        "backup_window": "02-06",
+        "outgoing_traffic": null,
+        "ingoing_traffic": null,
+        "included_traffic": 21990232555520,
+        "protection": {
+            "delete": false,
+            "rebuild": false
+        },
+        "labels": {},
+        "volumes": [
+            100110783
+        ],
+        "load_balancers": [],
+        "primary_disk_size": 40,
+        "placement_group": {
+            "id": 270756,
+            "name": "placement-group-1",
+            "labels": {},
+            "type": "spread",
+            "created": "2023-11-23T02:16:36.803259+00:00",
+            "servers": [
+                39707330
+            ]
+        }
+    }
+}
+```
