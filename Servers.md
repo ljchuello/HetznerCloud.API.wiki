@@ -135,6 +135,8 @@ Server server = await hetznerCloudClient.Server.Create(
 Updates a Server. You can update a Server’s name.
 
 ```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
 // Get one server
 Server server = await hetznerCloudClient.Server.Get(39706661);
 
@@ -153,3 +155,26 @@ Person answering: Yes!
 Person asking: 😐
 
 All other actions that affect or interact with the server can be found in Servers Actions.
+
+## Delete a Server
+
+Deletes a Server. This immediately removes the Server from your account, and it is no longer accessible. Any resources attached to the server (like Volumes, Primary IPs, Floating IPs, Firewalls, Placement Groups) are detached while the server is deleted.
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
+// Get one server
+Server server = await hetznerCloudClient.Server.Get(39707117);
+
+// Delete
+await hetznerCloudClient.Server.Delete(server);
+```
+
+You can also delete by passing the Server ID instead of the Server object
+
+```csharp
+HetznerCloudClient hetznerCloudClient = new HetznerCloudClient("ApiKey");
+
+// Delete
+await hetznerCloudClient.Server.Delete(39707117);
+```
