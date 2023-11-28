@@ -73,6 +73,7 @@ await hetznerCloudClient.SshKey.Delete(16725981);
 ```
 
 ### JSON
+
 ```json
 {
     "ssh_key": {
